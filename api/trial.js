@@ -10,7 +10,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function siteUrl(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
-  const host = req.headers["x-forwarded-host"] || req.headers.host || "debut-ai-platform.vercel.app";
+  const host = req.headers["x-forwarded-host"] || req.headers.host || "bauhausth.vercel.app";
   const proto = req.headers["x-forwarded-proto"] || "https";
   return proto + "://" + host;
 }
