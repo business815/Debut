@@ -49,7 +49,7 @@
           if (j.checkoutUrl) { set(localStorage, KEY, "1"); location.href = j.checkoutUrl; return; }
           if (!j.ok) throw new Error("bad");
           set(localStorage, KEY, "1");
-          f.replaceChildren(el("p", "trial-msg ok", "ลงทะเบียนสำเร็จ ทีม DEBUT จะส่งลิงก์ยืนยันบัตรแบบปลอดภัย (Stripe) ไปที่ " + d.email + " เพื่อเริ่มสิทธิ์ทดลองใช้ 30 วัน"));
+          f.replaceChildren(el("p", "trial-msg ok", "ลงทะเบียนสำเร็จ ทีม BAUHAUS DESIGN จะส่งลิงก์ยืนยันบัตรแบบปลอดภัย (Stripe) ไปที่ " + d.email + " เพื่อเริ่มสิทธิ์ทดลองใช้ 30 วัน"));
         })
         .catch(function () { btn.disabled = false; btn.textContent = "ลงทะเบียน · ทดลองฟรี 30 วัน"; say("err", "ส่งข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง"); });
     });
@@ -76,7 +76,7 @@
       pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-labelledby", "suPopH");
       pop.innerHTML = '<div class="su-pop-box"><button class="ib su-x" type="button" aria-label="ปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '<span class="eyebrow">MEMBER REGISTRATION · FREE 30 DAYS</span><h2 id="suPopH">ดูครบแล้ว พร้อมเริ่มโปรเจกต์ของคุณหรือยัง?</h2>' +
-        '<p>ลงทะเบียนสมาชิก DEBUT แล้วคุยกับสถาปนิกตัวจริงภายใน 1 วันทำการ ทดลองใช้ฟรี 30 วัน</p></div>';
+        '<p>ลงทะเบียนสมาชิก BAUHAUS DESIGN แล้วคุยกับสถาปนิกตัวจริงภายใน 1 วันทำการ ทดลองใช้ฟรี 30 วัน</p></div>';
       pop.querySelector(".su-pop-box").appendChild(form("pop"));
       pop.querySelector(".su-x").addEventListener("click", closePop);
       pop.addEventListener("click", function (e) { if (e.target === pop) closePop(); });

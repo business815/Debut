@@ -211,3 +211,7 @@ svg.draw .f{transition:fill-opacity 1.2s ease 1.4s;fill-opacity:0}
 .su-pop-box p{margin:0 0 6px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .su-x{position:absolute;top:10px;right:10px}
 @media (max-width:560px){.su{grid-template-columns:1fr}.su-band-in{padding-block:28px}.su-card{padding:16px}}
+/* BAUHAUS DESIGN is longer than the old DEBUT wordmark: keep it on one line beside the nav */
+.brand b{font-size:26px;letter-spacing:.12em;white-space:nowrap}
+@media (max-width:1080px){.brand svg{width:40px}.brand b{font-size:19px}}
+@media (max-width:480px){.brand{gap:12px}.brand svg{width:32px}.brand b{font-size:15px;letter-spacing:.08em}}

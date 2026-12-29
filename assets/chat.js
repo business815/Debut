@@ -232,7 +232,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !chat.hidden) closeChat(); });
   document.addEventListener("click", function (e) { var t = e.target.closest("[data-open-chat]"); if (!t) return; e.preventDefault(); openChat(t.getAttribute("data-chat-msg") || ""); });
 
-  function greet() { addBot('สวัสดีครับ ผม "เดบู" ผู้ช่วยด้านการออกแบบของ DEBUT\nเล่าโปรเจกต์ ถามเรื่องงบ วัสดุ หรือหาสถาปนิกที่ใช่ได้เลยครับ\nหรือแตะคำถามด้านล่างก็ได้'); }
+  function greet() { addBot('สวัสดีครับ ผม "เดบู" ผู้ช่วยด้านการออกแบบของ BAUHAUS DESIGN\nเล่าโปรเจกต์ ถามเรื่องงบ วัสดุ หรือหาสถาปนิกที่ใช่ได้เลยครับ\nหรือแตะคำถามด้านล่างก็ได้'); }
   followUps(null);
   $("#chatForm").addEventListener("submit", function (e) { e.preventDefault(); var v = msg.value; msg.value = ""; ask(v); });
 
