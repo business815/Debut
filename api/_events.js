@@ -21,7 +21,7 @@ function trimObj(o, depth) {
 
 function message(event) {
   const d = event.data || {};
-  const lines = ["🔔 DEBUT · " + (LABEL[event.type] || event.type)];
+  const lines = ["🔔 BAUHAUS DESIGN · " + (LABEL[event.type] || event.type)];
   const add = (k, v) => { if (v) lines.push(k + ": " + String(v).slice(0, 200)); };
   add("ชื่อ", d.name); add("Booking", d.no); add("เวลา", d.when); add("รูปแบบ", d.mode);
   add("อีเมล", d.email); add("โทร", d.phone); add("LINE", d.line); add("WhatsApp", d.whatsapp);

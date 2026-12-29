@@ -99,19 +99,19 @@
     return '<figure class="sc-rv ' + c[1] + '" style="transition-delay:' + (i * 0.08).toFixed(2) + 's" data-full="' + S + c[0] + '.webp"><img src="' + S + c[0] + '.webp" alt="งานออกแบบ ' + c[2] + ' โดย Copenhagen Development" width="' + c[3] + '" height="' + c[4] + '" loading="lazy" decoding="async"><figcaption>' + c[2] + '</figcaption></figure>';
   }).join("");
 
-  var h = '<section class="sc" id="showcase" aria-label="DEBUT Concept Showcase">' +
+  var h = '<section class="sc" id="showcase" aria-label="BAUHAUS DESIGN Concept Showcase">' +
     '<div class="sc-hero"><div class="bg"><img src="' + S + 'wall-organic.webp" alt="ภาพแนวคิดอาคารรูปทรงออร์แกนิกสีขาว" width="1024" height="1024" fetchpriority="high"></div>' +
-    '<div class="in"><div class="sc-eyebrow">DEBUT · Concept Showcase</div>' +
+    '<div class="in"><div class="sc-eyebrow">BAUHAUS DESIGN · Concept Showcase</div>' +
     '<h2>' + words("Form, unbound.") + '</h2>' +
-    '<p>รูปทรงที่ไหลเหมือนผ้าไหม แสงที่ลอดผ่านซี่ไม้ และพื้นที่ที่ชวนให้คนหยุดมอง — แนวคิดสถาปัตยกรรมจากทีม DEBUT ที่พร้อมพัฒนาต่อเป็นโครงการจริงของคุณ</p>' +
+    '<p>รูปทรงที่ไหลเหมือนผ้าไหม แสงที่ลอดผ่านซี่ไม้ และพื้นที่ที่ชวนให้คนหยุดมอง — แนวคิดสถาปัตยกรรมจากทีม BAUHAUS DESIGN ที่พร้อมพัฒนาต่อเป็นโครงการจริงของคุณ</p>' +
     '<span class="sc-tag">AI Concept Render</span></div><div class="sc-cue" aria-hidden="true"></div></div>' +
     '<div class="sc-retail"><div class="sc-head sc-fd"><div><div class="sc-eyebrow">Retail Flagship</div><h3>ร้านที่เป็นมากกว่าร้าน<br>คือแลนด์มาร์กของเมือง</h3></div>' +
     '<p>ผนังซี่ไม้โค้งสูงเต็มหน้าอาคาร เปิดรับแสงอุ่นจากภายในสู่ถนน ออกแบบให้แบรนด์ของคุณถูกจดจำตั้งแต่แวบแรก — ทั้งหมดนี้เป็นภาพแนวคิดสำหรับร้านค้าแฟลกชิป</p></div>' +
     '<div class="sc-xp"><div class="stick"><figure><img src="' + S + 'retail-hero.webp" alt="ภาพแนวคิดร้านแฟลกชิปผนังซี่ไม้โค้ง" width="900" height="900" loading="lazy" decoding="async"><figcaption><b>Timber Veil Flagship</b><span>Concept · Retail</span></figcaption></figure></div></div></div>' +
     '<div class="sc-hz"><div class="stick"><div class="lbl"><b>แกลเลอรีแนวคิด</b><span class="ct">01 / 0' + G.length + '</span></div><div class="sc-track">' + cards + '</div><div class="sc-prog"><i></i></div></div></div>' +
     '<div class="sc-cph"><div class="sc-head sc-fd"><div><div class="sc-eyebrow">Partner · Copenhagen Development</div><h3>บ้านที่ออกแบบ<br>เพื่อชีวิตประจำวัน</h3>' +
-    '<div class="sc-pt"><i>C</i>COPENHAGEN DEVELOPMENT × DEBUT</div></div>' +
-    '<p>Copenhagen Development บริษัทพาร์ตเนอร์ของเรา ดูแลงานออกแบบและพัฒนาที่อยู่อาศัยแนว Limited Design — เส้นสายเรียบ วัสดุธรรมชาติ และแสงที่อบอุ่น ร่วมกับ DEBUT ตั้งแต่แนวคิดจนถึงการก่อสร้าง</p></div>' +
+    '<div class="sc-pt"><i>C</i>COPENHAGEN DEVELOPMENT × BAUHAUS DESIGN</div></div>' +
+    '<p>Copenhagen Development บริษัทพาร์ตเนอร์ของเรา ดูแลงานออกแบบและพัฒนาที่อยู่อาศัยแนว Limited Design — เส้นสายเรียบ วัสดุธรรมชาติ และแสงที่อบอุ่น ร่วมกับ BAUHAUS DESIGN ตั้งแต่แนวคิดจนถึงการก่อสร้าง</p></div>' +
     '<div class="sc-bento">' + bento + '</div>' +
     '<p class="sc-note">ภาพในส่วน Concept Showcase เป็นภาพแนวคิด (Concept Render) เพื่อแสดงทิศทางการออกแบบ ไม่ใช่อาคารที่ก่อสร้างแล้ว และไม่ได้สื่อถึงความเกี่ยวข้องกับแบรนด์ใด · ภาพในส่วนพาร์ตเนอร์เป็นงานออกแบบของ Copenhagen Development</p></div>' +
     '</section>';

@@ -159,7 +159,7 @@
         '<div class="work-meta"><span>' + p.loc + '</span><span class="num">' + p.area + " " + (p.unit || "ตร.ม.") + "</span></div>" +
         "<p>" + p.note + "</p>" +
         '<div class="work-firm"><span>DESIGN STUDIO</span><b>' + p.firm + "</b><small>Partner of BAUHAUS DESIGN (THAILAND)</small></div>" +
-        '<button class="btn ghost-light" type="button" data-open-chat data-chat-msg="สนใจโครงการแบบ ' + p.name + " (" + p.th + ') อยากคุยกับสตูดิโอ ' + p.firm + '">คุยกับสตูดิโอผ่าน DEBUT →</button>' +
+        '<button class="btn ghost-light" type="button" data-open-chat data-chat-msg="สนใจโครงการแบบ ' + p.name + " (" + p.th + ') อยากคุยกับสตูดิโอ ' + p.firm + '">คุยกับสตูดิโอผ่าน BAUHAUS DESIGN →</button>' +
         "</div>";
       grid.appendChild(card);
     });

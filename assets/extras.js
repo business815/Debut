@@ -11,13 +11,13 @@
 
   var WELCOME = "สวัสดีครับ ผมน้องเดบู 👋\n" +
     "งานก่อสร้างไม่ได้ยากที่แบบ แต่ยากที่หาคนที่ใช่ คุยภาษาเดียวกัน และจ่ายเงินอย่างมั่นใจ\n" +
-    "DEBUT ดูแลครบทั้งสามเรื่อง เราคัดสถาปนิก ดีไซเนอร์ และผู้รับเหมามืออาชีพ แล้วแมตช์ให้ตรงกับงานของคุณ\n" +
+    "BAUHAUS DESIGN ดูแลครบทั้งสามเรื่อง เราคัดสถาปนิก ดีไซเนอร์ และผู้รับเหมามืออาชีพ แล้วแมตช์ให้ตรงกับงานของคุณ\n" +
     "เงินทุกงวดผ่านระบบตัวกลางที่ปลอดภัย จ่ายเมื่องานเสร็จตามจริง\n" +
     "เล่าโปรเจกต์ให้ผมฟังได้เลยครับ\n" +
     "พื้นที่ของเราคือโอกาสครั้งสำคัญในชีวิต ✨";
   var WELCOME_EN = "Hi, I'm Debu 👋\n" +
     "The hardest part of building isn't the design. It's finding the right people, speaking the same language, and paying with confidence.\n" +
-    "DEBUT takes care of all three. We vet architects, designers and contractors, then match the right professionals to your project.\n" +
+    "BAUHAUS DESIGN takes care of all three. We vet architects, designers and contractors, then match the right professionals to your project.\n" +
     "Every payment is held safely in escrow and released only when the work is done.\n" +
     "Tell me about your project!\n" +
     "Our space is the opportunity of a lifetime. ✨";
@@ -183,7 +183,7 @@
       var msg = $("#subMsg");
       if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || !/^https:\/\//i.test(d.link)) { msg.textContent = "กรอกชื่อ อีเมล และลิงก์วิดีโอที่ขึ้นต้นด้วย https:// ให้ครบ"; msg.className = "sub-msg err"; return; }
       fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "video", data: d, page: "/#films" }) }).catch(function () {});
-      msg.textContent = "ได้รับผลงานแล้ว ทีม DEBUT จะตรวจสอบและแจ้งกลับทางอีเมลก่อนเผยแพร่"; msg.className = "sub-msg ok";
+      msg.textContent = "ได้รับผลงานแล้ว ทีม BAUHAUS DESIGN จะตรวจสอบและแจ้งกลับทางอีเมลก่อนเผยแพร่"; msg.className = "sub-msg ok";
       e.target.reset();
     });
   }
@@ -205,7 +205,7 @@
           btn.disabled = false; btn.textContent = "เริ่มทดลองใช้ฟรี 30 วัน";
           if (!j.ok) throw new Error("bad");
           msg.hidden = false; msg.className = "trial-msg ok";
-          msg.textContent = "ลงทะเบียนสำเร็จ ทีม DEBUT จะส่งลิงก์ยืนยันบัตรแบบปลอดภัย (Stripe) ไปที่ " + d.email + " เพื่อเริ่มสิทธิ์ทดลองใช้ 30 วัน";
+          msg.textContent = "ลงทะเบียนสำเร็จ ทีม BAUHAUS DESIGN จะส่งลิงก์ยืนยันบัตรแบบปลอดภัย (Stripe) ไปที่ " + d.email + " เพื่อเริ่มสิทธิ์ทดลองใช้ 30 วัน";
           tf.reset();
         })
         .catch(function () { btn.disabled = false; btn.textContent = "เริ่มทดลองใช้ฟรี 30 วัน"; msg.hidden = false; msg.className = "trial-msg err"; msg.textContent = "ส่งข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง"; });
