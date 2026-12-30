@@ -13,6 +13,11 @@
   var THEMES = ["The Rice Field", "Baan Naa", "Little Forest", "Komorebi", "Silent Water", "Garden Room", "Machiya Light Court", "Lightframe Reuse", "Asa Gable", "Nordic Meadow"];
   var P = "/assets/collection/";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // "home": opening, index and close on the home page. "full": the whole collection on /collection.
+  var FULL = mount.getAttribute("data-mode") === "full", REG = FULL ? "/#register" : "#register";
+  var topBar = document.querySelector(".top");
+  function topH() { if (topBar) document.documentElement.style.setProperty("--top-h", topBar.offsetHeight + "px"); }
+  if (FULL) { topH(); addEventListener("resize", topH); }
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -57,16 +62,17 @@
 
   /* ---------- 2. Ten houses, panned sideways ---------- */
   h += '<div class="bx-strip" data-pin="strip"><div class="bx-stick">' +
-    '<div class="bx-strip-h"><span>Index</span><span>10 houses / 50 plates</span></div>' +
+    '<div class="bx-strip-h"><span>Index</span>' + (FULL ? "<span>10 houses / 50 plates</span>" : '<a href="/collection">ดูคอลเลกชันเต็ม 50 ภาพ →</a>') + "</div>" +
     '<div class="bx-track">';
   THEMES.forEach(function (t, c) {
     var i = c * 5;
-    h += '<a class="bx-panel" href="#bx-ch-' + pad(c + 1) + '"><b>' + pad(c + 1) + "</b>" +
+    h += '<a class="bx-panel" href="' + (FULL ? "" : "/collection") + '#bx-ch-' + pad(c + 1) + '"><b>' + pad(c + 1) + "</b>" +
       '<span class="bx-panel-img">' + img(i, "", false, "(max-width:760px) 80vw, 44vw") + "</span>" +
       '<span class="bx-panel-t"><strong>' + esc(t) + "</strong>" + esc(D[i][0]) + "<em>" + esc(D[i][2]) + "</em></span></a>";
   });
   h += '</div><div class="bx-bar" aria-hidden="true"><i></i></div></div></div>';
 
+  if (FULL) {
   /* ---------- 3. Statement ---------- */
   h += '<div class="bx-mani">' +
     '<p class="bx-eyebrow">The Art of Slow Living</p>' +
@@ -96,17 +102,20 @@
       h += '<figure class="bx-f rv" style="--d:' + (k * 90) + 'ms" data-open="' + j + '"><div class="bx-img">' + img(j, "", false, "(max-width:760px) 50vw, 25vw") + "</div>" +
         "<figcaption><b>" + pad(j + 1) + "</b><span>" + esc(D[j][1]) + "</span>" + esc(D[j][3]) + "</figcaption></figure>";
     }
-    h += '</div><a class="bx-ask" href="#register" data-interest="' + esc(D[i][0]) + '"><span>อยากได้บ้านแนว ' + esc(D[i][0]) + '?</span><b>ปรึกษาสถาปนิกฟรี →</b></a></article>';
+    h += '</div><a class="bx-ask" href="' + REG + '" data-interest="' + esc(D[i][0]) + '"><span>อยากได้บ้านแนว ' + esc(D[i][0]) + '?</span><b>ปรึกษาสถาปนิกฟรี →</b></a></article>';
   });
+
+  }
 
   /* ---------- 5. Close ---------- */
   h += '<div class="bx-end" data-pin="end"><div class="bx-end-in">' +
     '<p class="bx-end-l" aria-hidden="true"><span>The Art of</span><span>Slow Living</span></p>' +
     '<div class="bx-end-cta"><p>อยากได้บ้านแบบนี้? เล่าโจทย์ของคุณให้สถาปนิกตัวจริงฟัง แล้วพัฒนาแนวคิดเป็นแบบที่สร้างได้จริง</p>' +
-    '<a class="bx-btn" href="#register">ปรึกษาสถาปนิก · ทดลองฟรี 30 วัน</a></div>' +
+    '<div class="bx-btns">' + (FULL ? "" : '<a class="bx-btn bx-btn-alt" href="/collection">ดูคอลเลกชันเต็ม 50 ภาพ</a>') +
+    '<a class="bx-btn" href="' + REG + '">ปรึกษาสถาปนิก · ทดลองฟรี 30 วัน</a></div></div>' +
     '<p class="bx-note">50 แผ่นภาพแนวคิด · 10 ธีม · ภาพสร้างด้วย AI ยังไม่ได้ก่อสร้างจริง</p></div></div>';
 
-  h += '<a class="bx-float" href="#register" aria-hidden="true" tabindex="-1">ลงทะเบียน · ทดลองฟรี 30 วัน</a>';
+  h += '<a class="bx-float" href="' + REG + '" aria-hidden="true" tabindex="-1">ลงทะเบียน · ทดลองฟรี 30 วัน</a>';
 
   /* ---------- Lightbox ---------- */
   h += '<div class="bx-lb" id="bxLb" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่" hidden>' +
@@ -125,15 +134,16 @@
   });
 
   /* ---------- Floating sign-up pill: shown while the collection is on screen, not over the closing panel ---------- */
-  var pill = mount.querySelector(".bx-float"), endEl = mount.querySelector(".bx-end"), inColl = false, atEnd = false;
+  var pill = mount.querySelector(".bx-float"), endEl = mount.querySelector(".bx-end"), openEl = mount.querySelector(".bx-open"), inColl = false, atEnd = false, atOpen = true;
   function pillState() {
     var done = window.debutSignup && window.debutSignup.registered && window.debutSignup.registered();
-    var on = inColl && !atEnd && !done;
+    var on = inColl && !atEnd && !atOpen && !done;
     pill.classList.toggle("on", on); pill.setAttribute("aria-hidden", on ? "false" : "true"); pill.tabIndex = on ? 0 : -1;
   }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { inColl = es[0].isIntersecting; pillState(); }, { rootMargin: "-40% 0px -40% 0px" }).observe(mount);
     new IntersectionObserver(function (es) { atEnd = es[0].isIntersecting; pillState(); }).observe(endEl);
+    new IntersectionObserver(function (es) { atOpen = es[0].isIntersecting; pillState(); }, { rootMargin: "0px 0px -50% 0px" }).observe(openEl);
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -184,7 +194,12 @@
     sizeStrip();
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", function () { sizeStrip(); onScroll(); });
-    addEventListener("load", function () { sizeStrip(); onScroll(); });
+    addEventListener("load", function () {
+      sizeStrip(); onScroll();
+      // The pinned blocks get their height only now, so land on a chapter link (/collection#bx-ch-03) again.
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && mount.contains(t)) t.scrollIntoView();
+    });
     frame();
   } else mount.classList.add("bx-still");
 
