@@ -5,7 +5,7 @@
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var KEY = "debut-registered", SEEN = "debut-signup-pop";
-  var PROJECTS = ["บ้านพักอาศัย", "รีโนเวต / ตกแต่งภายใน", "โรงแรม / รีสอร์ต", "ร้านค้า / แบรนด์", "เวลเนส / สปา", "อาคารพาณิชย์ / สำนักงาน", "อื่นๆ"];
+  var PROJECTS = ["บ้านพักอาศัย", "รีโนเวต / ตกแต่งภายใน", "โรงแรม / รีสอร์ต", "ร้านค้า / แบรนด์", "โรงพยาบาล / คลินิก / ทันตกรรม", "เวลเนส / สปา", "อาคารพาณิชย์ / สำนักงาน", "โรงงาน / คลังสินค้า (EEC)", "ดาต้าเซ็นเตอร์ / สนามบิน / งาน BIM", "สร้างแบรนด์ใหม่ / สตาร์ทอัพ", "อื่นๆ"];
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var seq = 0;
   function get(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
