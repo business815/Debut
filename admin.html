@@ -178,11 +178,12 @@
     });
     row.appendChild(cp);
     if (s.email) { var m = el("a", "mail", "เปิดอีเมลถึง " + s.email); m.href = "mailto:" + encodeURIComponent(s.email) + "?subject=" + encodeURIComponent(s.subject) + "&body=" + encodeURIComponent(s.body); row.appendChild(m); }
-    // Follow-up reminder in Google Calendar, 3 days later at 10:00 Bangkok (opens the user's own calendar to save it).
+    // Follow-up reminder in Google Calendar, 3 days later at 10:00 Bangkok, with both of the owner's calendars as guests so it shows on both.
     var d = ev.data || {}, who = d.name || d.email || d.phone || d.ticket || "ลูกค้า";
     var due = new Date(Date.now() + 3 * 864e5), ymd = due.toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" }).replace(/-/g, "");
     var cal = el("a", "mail", "เตือนติดตามใน Google Calendar");
     cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&dates=" + ymd + "T100000/" + ymd + "T103000" +
+      "&add=" + encodeURIComponent("business@bauhausworldwide.com,cherddragoon@gmail.com") +
       "&text=" + encodeURIComponent("ติดตามลูกค้า: " + who + " · " + s.label) +
       "&details=" + encodeURIComponent("กลุ่ม: " + s.label + "\nหน้าที่ส่ง: " + s.url + "\nติดต่อ: " + [d.email, d.phone].filter(Boolean).join(" · ") + "\nโครงการ: " + (d.project || d.topic || d.message || "-") + "\n\nAdmin: https://bauhausth.vercel.app/admin");
     cal.target = "_blank"; cal.rel = "noopener"; row.appendChild(cal);
