@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /status
+Disallow: /api/
+
+Sitemap: https://bauhausth.vercel.app/sitemap.xml
