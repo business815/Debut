@@ -26,7 +26,7 @@ function message(event) {
   add("ชื่อ", d.name); add("Booking", d.no); add("เวลา", d.when); add("รูปแบบ", d.mode);
   add("อีเมล", d.email); add("โทร", d.phone); add("LINE", d.line); add("WhatsApp", d.whatsapp);
   add("โครงการ", d.project); add("เรื่อง", d.topic || d.message); add("ลิงก์", d.link);
-  lines.push("ดูทั้งหมด: " + (process.env.SITE_URL || "https://debut-ai-platform.vercel.app").replace(/\/$/, "") + "/admin");
+  lines.push("ดูทั้งหมด: " + (process.env.SITE_URL || "https://bauhausth.vercel.app").replace(/\/$/, "") + "/admin");
   return lines.join("\n");
 }
 
