@@ -16,9 +16,9 @@
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function img(i, cls, eager) {
+  function img(i, cls, eager, sizes) {
     var n = pad(i + 1);
-    return '<img src="' + P + "p" + n + '.webp" alt="' + esc(D[i][0] + " — " + D[i][1] + ": " + D[i][3]) + '"' + (eager ? "" : ' loading="lazy"') + ' decoding="async"' + (cls ? ' class="' + cls + '"' : "") + ">";
+    return '<img src="' + P + "p" + n + '.webp" srcset="' + P + "t" + n + '.webp 520w, ' + P + "p" + n + '.webp 1280w" sizes="' + (sizes || "100vw") + '" alt="' + esc(D[i][0] + " — " + D[i][1] + ": " + D[i][3]) + '"' + (eager ? "" : ' loading="lazy"') + ' decoding="async"' + (cls ? ' class="' + cls + '"' : "") + ">";
   }
   // Letters wrapped for the kinetic headline: each one rises in turn, in time with the picture's wipe.
   function letters(s, base) {
@@ -62,7 +62,7 @@
   THEMES.forEach(function (t, c) {
     var i = c * 5;
     h += '<a class="bx-panel" href="#bx-ch-' + pad(c + 1) + '"><b>' + pad(c + 1) + "</b>" +
-      '<span class="bx-panel-img">' + img(i) + "</span>" +
+      '<span class="bx-panel-img">' + img(i, "", false, "(max-width:760px) 80vw, 44vw") + "</span>" +
       '<span class="bx-panel-t"><strong>' + esc(t) + "</strong>" + esc(D[i][0]) + "<em>" + esc(D[i][2]) + "</em></span></a>";
   });
   h += '</div><div class="bx-bar" aria-hidden="true"><i></i></div></div></div>';
@@ -82,21 +82,21 @@
   THEMES.forEach(function (t, c) {
     var i = c * 5, side = c % 2 ? " bx-flip" : "";
     h += '<article class="bx-ch' + side + '" id="bx-ch-' + pad(c + 1) + '" aria-labelledby="bx-t-' + c + '">' +
-      '<div class="bx-num" aria-hidden="true">' + pad(c + 1) + "</div>" +
+      '<div class="bx-num-w" aria-hidden="true"><div class="bx-num">' + pad(c + 1) + "</div></div>" +
       '<header class="bx-ch-h">' +
       '<p class="bx-eyebrow">Theme ' + pad(c + 1) + " / 10 · Plates " + pad(i + 1) + "–" + pad(i + 5) + "</p>" +
       '<h3 id="bx-t-' + c + '" class="bx-kin" aria-label="' + esc(t) + '"><span aria-hidden="true">' + letters(t, 180) + "</span></h3>" +
       '<p class="bx-house">' + esc(D[i][0]) + "</p>" +
       '<p class="bx-th">' + esc(D[i][2]) + "</p></header>" +
-      '<figure class="bx-lead rv" data-open="' + i + '"><div class="bx-img" data-par>' + img(i) + "</div>" +
+      '<figure class="bx-lead rv" data-open="' + i + '"><div class="bx-img" data-par>' + img(i, "", false, "(max-width:760px) 100vw, 56vw") + "</div>" +
       "<figcaption><b>" + pad(i + 1) + "</b><span>" + esc(D[i][1]) + "</span>" + esc(D[i][3]) + "</figcaption></figure>" +
       '<div class="bx-set">';
     for (var k = 1; k < 5; k++) {
       var j = i + k;
-      h += '<figure class="bx-f rv" style="--d:' + (k * 90) + 'ms" data-open="' + j + '"><div class="bx-img">' + img(j) + "</div>" +
+      h += '<figure class="bx-f rv" style="--d:' + (k * 90) + 'ms" data-open="' + j + '"><div class="bx-img">' + img(j, "", false, "(max-width:760px) 50vw, 25vw") + "</div>" +
         "<figcaption><b>" + pad(j + 1) + "</b><span>" + esc(D[j][1]) + "</span>" + esc(D[j][3]) + "</figcaption></figure>";
     }
-    h += "</div></article>";
+    h += '</div><a class="bx-ask" href="#register" data-interest="' + esc(D[i][0]) + '"><span>อยากได้บ้านแนว ' + esc(D[i][0]) + '?</span><b>ปรึกษาสถาปนิกฟรี →</b></a></article>';
   });
 
   /* ---------- 5. Close ---------- */
@@ -106,6 +106,8 @@
     '<a class="bx-btn" href="#register">ปรึกษาสถาปนิก · ทดลองฟรี 30 วัน</a></div>' +
     '<p class="bx-note">50 แผ่นภาพแนวคิด · 10 ธีม · ภาพสร้างด้วย AI ยังไม่ได้ก่อสร้างจริง</p></div></div>';
 
+  h += '<a class="bx-float" href="#register" aria-hidden="true" tabindex="-1">ลงทะเบียน · ทดลองฟรี 30 วัน</a>';
+
   /* ---------- Lightbox ---------- */
   h += '<div class="bx-lb" id="bxLb" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่" hidden>' +
     '<button class="bx-lb-x" type="button" aria-label="ปิด">×</button>' +
@@ -114,6 +116,25 @@
     '<button class="bx-lb-n" type="button" aria-label="ภาพถัดไป">→</button></div>';
 
   mount.innerHTML = h;
+
+  /* ---------- Interest: the house a visitor asked about rides along with their sign-up ---------- */
+  mount.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-interest]");
+    if (!a) return;
+    try { sessionStorage.setItem("bxInterest", a.getAttribute("data-interest")); } catch (err) {}
+  });
+
+  /* ---------- Floating sign-up pill: shown while the collection is on screen, not over the closing panel ---------- */
+  var pill = mount.querySelector(".bx-float"), endEl = mount.querySelector(".bx-end"), inColl = false, atEnd = false;
+  function pillState() {
+    var done = window.debutSignup && window.debutSignup.registered && window.debutSignup.registered();
+    var on = inColl && !atEnd && !done;
+    pill.classList.toggle("on", on); pill.setAttribute("aria-hidden", on ? "false" : "true"); pill.tabIndex = on ? 0 : -1;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { inColl = es[0].isIntersecting; pillState(); }, { rootMargin: "-40% 0px -40% 0px" }).observe(mount);
+    new IntersectionObserver(function (es) { atEnd = es[0].isIntersecting; pillState(); }).observe(endEl);
+  }
 
   /* ---------- Reveal on scroll ---------- */
   var rv = mount.querySelectorAll(".rv, .bx-ch-h, .bx-mani, .bx-end, .bx-open");

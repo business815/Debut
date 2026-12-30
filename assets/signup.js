@@ -39,6 +39,7 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = { name: f.querySelector("#" + id + "n").value.trim(), email: f.querySelector("#" + id + "e").value.trim(), phone: f.querySelector("#" + id + "p").value.trim(), project: f.querySelector("#" + id + "s").value };
+      try { var bx = sessionStorage.getItem("bxInterest"); if (bx) d.project += " · สนใจแบบบ้าน: " + bx; } catch (err) {}
       if (!d.name || !EMAIL.test(d.email)) return say("err", "กรุณากรอกชื่อและอีเมลให้ถูกต้อง");
       if (!f.querySelector(".su-agree input").checked) return say("err", "กรุณายอมรับเงื่อนไขการทดลองใช้ก่อน");
       btn.disabled = true; btn.textContent = "กำลังเตรียมหน้าชำระเงินที่ปลอดภัย…";
