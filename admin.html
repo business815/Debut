@@ -19,6 +19,11 @@
 .ev .d{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ev .d span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
 .ev .d b{font-weight:500}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ev .d .seg .sg{display:inline-block;padding:3px 10px;color:#fff;font-size:12px;font-weight:500}
+.seg a{font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+.seg button,.seg .mail{min-height:32px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:500 13px var(--f-body);cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.seg button:hover,.seg .mail:hover{background:var(--ink);color:#fff}
 @media (max-width:720px){.ev{grid-template-columns:1fr 1fr}.ev .d{grid-column:1/-1}}
 .login{max-width:420px;padding-block:96px;display:flex;flex-direction:column;gap:16px}
 .login input{min-height:52px;padding:0 14px;border:1px solid var(--ink);font-size:16px}
@@ -75,6 +80,8 @@
 <div class="kpi"><span class="eyebrow">ผู้เข้าชมทั้งหมด</span><b id="kVisTotal">0</b><span style="font-size:13px;color:var(--muted)" id="kVisTotalSub">คน · 0 ครั้ง · 7 วัน 0 ครั้ง</span></div>
 </div>
 <div class="filters chips" role="group" aria-label="กรองตามประเภท" id="filters"></div>
+<div class="filters chips" role="group" aria-label="กรองตามกลุ่มธุรกิจ" id="segs"></div>
+<p style="margin:0;font-size:13px;color:var(--muted)">ระบบคัดกลุ่มธุรกิจจากประเภทโครงการและข้อความที่ลูกค้ากรอก แล้วแนะนำหน้าเว็บที่ควรส่ง ตรวจข้อความก่อนส่งทุกครั้ง</p>
 <div class="evs" id="list"></div>
 <div id="empty" hidden style="padding:48px 0;color:var(--ink-2)">ยังไม่มีลูกค้าติดต่อเข้ามา เมื่อมีคนจองนัด ทิ้งเบอร์ หรือกดติดต่อด่วนบนเว็บ ข้อมูลจะแสดงที่นี่</div>
 <div class="note" id="stripeNote" hidden>ยังไม่ได้เชื่อม Stripe ผู้สมัครทดลองใช้จะถูกบันทึกไว้ที่นี่ แต่ยังไม่ถูกพาไปหน้าใส่บัตร ให้เพิ่ม STRIPE_SECRET_KEY และ STRIPE_PRICE_ID ใน Vercel แล้ว Redeploy</div>
@@ -93,12 +100,13 @@
 </div>
 </main>
 
+<script src="/assets/segments.js"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var PW_KEY = "debut-admin-pw";
-  var state = { pw: "", data: null, filter: "all" };
+  var state = { pw: "", data: null, filter: "all", seg: "all" };
   var TYPE = { booking: ["นัดหมาย", "#2438D6"], lead: ["ขอติดต่อกลับ", "#111111"], urgent: ["งานด่วน", "#C0392B"], trial: ["ทดลองใช้ 30 วัน", "#2E7D50"], video: ["ส่งวิดีโอ AI", "#7A4FD6"] };
   function getPw() { try { return sessionStorage.getItem(PW_KEY) || ""; } catch (e) { return ""; } }
   function setPw(v) { try { v ? sessionStorage.setItem(PW_KEY, v) : sessionStorage.removeItem(PW_KEY); } catch (e) {} }
@@ -152,7 +160,34 @@
     }
     var topic = d.topic || "";
     if (topic) box.appendChild(el("span", "", "เรื่อง: " + topic));
+    if (window.bxSegment && ev.type !== "video") box.appendChild(segRow(ev));
     return box;
+  }
+
+  /* business group, page to send and a ready email (assets/segments.js) */
+  function segRow(ev) {
+    var s = window.bxSegment(ev), row = el("div", "seg");
+    var tag = el("span", "sg", s.label); tag.style.background = s.color; row.appendChild(tag);
+    row.appendChild(el("span", "", "ส่งหน้า:"));
+    var a = el("a", "", s.url.replace("https://", "")); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; row.appendChild(a);
+    var cp = el("button", "", "คัดลอกข้อความอีเมล"); cp.type = "button";
+    cp.addEventListener("click", function () {
+      var txt = s.subject + "\n\n" + s.body;
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { cp.textContent = "คัดลอกแล้ว ✓"; }, function () { window.prompt("คัดลอกข้อความนี้", txt); });
+      setTimeout(function () { cp.textContent = "คัดลอกข้อความอีเมล"; }, 2500);
+    });
+    row.appendChild(cp);
+    if (s.email) { var m = el("a", "mail", "เปิดอีเมลถึง " + s.email); m.href = "mailto:" + encodeURIComponent(s.email) + "?subject=" + encodeURIComponent(s.subject) + "&body=" + encodeURIComponent(s.body); row.appendChild(m); }
+    // Follow-up reminder in Google Calendar, 3 days later at 10:00 Bangkok (opens the user's own calendar to save it).
+    var d = ev.data || {}, who = d.name || d.email || d.phone || d.ticket || "ลูกค้า";
+    var due = new Date(Date.now() + 3 * 864e5), ymd = due.toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" }).replace(/-/g, "");
+    var cal = el("a", "mail", "เตือนติดตามใน Google Calendar");
+    cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&dates=" + ymd + "T100000/" + ymd + "T103000" +
+      "&text=" + encodeURIComponent("ติดตามลูกค้า: " + who + " · " + s.label) +
+      "&details=" + encodeURIComponent("กลุ่ม: " + s.label + "\nหน้าที่ส่ง: " + s.url + "\nติดต่อ: " + [d.email, d.phone].filter(Boolean).join(" · ") + "\nโครงการ: " + (d.project || d.topic || d.message || "-") + "\n\nAdmin: https://bauhausth.vercel.app/admin");
+    cal.target = "_blank"; cal.rel = "noopener"; row.appendChild(cal);
+    if (!s.sure) row.appendChild(el("span", "", "· ข้อมูลยังไม่พอ ข้อความจะถามประเภทโครงการเพิ่ม"));
+    return row;
   }
 
   function render() {
@@ -181,7 +216,14 @@
     });
 
     var list = $("#list"); list.innerHTML = "";
-    var shown = evs.filter(function (e) { return state.filter === "all" || e.type === state.filter; });
+    var sg = $("#segs"); sg.innerHTML = "";
+    if (window.bxSegmentGroups) [{ key: "all", label: "ทุกกลุ่มธุรกิจ" }].concat(window.bxSegmentGroups).forEach(function (g) {
+      var n = g.key === "all" ? evs.length : evs.filter(function (e) { return e.type !== "video" && window.bxSegment(e).key === g.key; }).length;
+      if (g.key !== "all" && !n) return;
+      var b = el("button", "chip", g.label + " · " + n); b.type = "button"; b.setAttribute("aria-pressed", String(state.seg === g.key));
+      b.addEventListener("click", function () { state.seg = g.key; render(); }); sg.appendChild(b);
+    });
+    var shown = evs.filter(function (e) { return (state.filter === "all" || e.type === state.filter) && (state.seg === "all" || (window.bxSegment && e.type !== "video" && window.bxSegment(e).key === state.seg)); });
     $("#empty").hidden = shown.length > 0;
     shown.forEach(function (ev) {
       var row = el("div", "ev"), t = TYPE[ev.type] || [ev.type, "#6B6B6B"];
