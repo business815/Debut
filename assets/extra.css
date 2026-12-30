@@ -215,3 +215,9 @@ svg.draw .f{transition:fill-opacity 1.2s ease 1.4s;fill-opacity:0}
 .brand b{font-size:26px;letter-spacing:.12em;white-space:nowrap}
 @media (max-width:1080px){.brand svg{width:40px}.brand b{font-size:19px}}
 @media (max-width:480px){.brand{gap:12px}.brand svg{width:32px}.brand b{font-size:15px;letter-spacing:.08em}}
+/* Homepage footer expertise links (internal links to service/industry pages) */
+.foot-exp{border-top:1px solid var(--line);background:var(--surface)}
+.foot-exp .wrap{display:flex;flex-wrap:wrap;gap:32px 64px;padding-top:36px;padding-bottom:36px}
+.foot-exp .eyebrow{display:block;margin-bottom:12px}
+.foot-exp a{display:block;padding:6px 0;color:var(--ink-2);text-decoration:none;font-size:15px}
+.foot-exp a:hover{color:var(--accent)}
